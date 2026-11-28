@@ -144,7 +144,7 @@ pub mod config {
                 let mut map = BTreeMap::<String, Vec<FeatureFlag>>::new();
                 for flag in flags {
                     let flags = map.get_mut(&flag.scope);
-                    if flags == None {
+                    if flags.is_none() {
                         let scope = flag.scope.clone();
                         let flags = vec![flag];
                         map.insert(scope, flags);
@@ -176,7 +176,7 @@ pub mod config {
             pub fn insert(&mut self, flag: FeatureFlag) -> Result<(), ConfigError> {
                 let scope = &flag.scope;
                 let flags = self.entries.get_mut(scope);
-                if flags == None {
+                if flags.is_none() {
                     self.entries.insert(scope.clone(), vec![flag]);
                     return Ok(());
                 }
